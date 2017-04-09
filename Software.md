@@ -14,43 +14,31 @@
 * insert SD into your RPi
 * Connect Power
 * Check your Router which IP the RPi got (for example: 192.168.1.10)
-* login with SSH `ssh root@192.168.1.10` (default password: raspberry) (Note: you will get a prompt along the lines of "The authenticity of host '192.168.1.x (192.168.1.x)' can't be established. ECDSA key fingerprint is SHA256:xxx. Are you sure you want to continue connecting (yes/no)?" This is normal, type yes and continue.
+* login with SSH `ssh root@192.168.1.10` (default password: raspberry) (Note: you will get a prompt along the lines of "The authenticity of host '192.168.1.10 (192.168.1.10)' can't be established. ECDSA key fingerprint is SHA256:xxx. Are you sure you want to continue connecting (yes/no)?" This is normal, type yes and continue.
  
 ### Configure
 
+* Change the default password: `passwd` - put a root password of your choice and REMEMBER it
 * update apt sources: `apt-get update`
-* install raspbian config tool: `apt-get install raspi-config`
-* `raspi-config` (configure everything, expand file system etc ...)
+* install raspbian config tool: `apt-get --yes --force-yes install raspi-config` (this will take a while)
+* `raspi-config` (configure everything: 1. Password (if you didn't before), 2. Hostname (something you can remember, better than minibian), 3. Boot options (you can leave as-is), 4. Localisation (select locale [otherwise you'll get some errors later], timezone [should get it automatically], select wifi country), 5. Interfacing options: P1 - enable camera, P3 - enable VNC, P5 - enable I2C*, P8 - enable remote GPIO* [*unless you are simply using the Arduino for all sensor and watering functions], 6. Overclock (I go for medium), 7. Advanced options: A1. Expand filesystem, A3. memory split (we won't use the GPU so choose 16MB for it))
+* Finish - Reboot now
  
 ### Create a user
-
-* install sudo: `apt-get install sudo`
-* create a user:  `adduser <username>` and set a password
-* edit sudoer file: `nano /etc/sudoer` and add this line: "<username> ALL=(ALL) ALL" under the line "root ALL=(ALL) ALL"
-* logout from ssh `exit` and then login again using `<username>@192.168.1.10`
+* connect again
+* install sudo: `apt-get --yes --force-yes install sudo`
+* create a user:  `adduser gardenerbear` and set a password
+* install nano (or your favourite linux text editor): `apt-get --yes --force-yes install nano`
+* edit sudoers file: `nano /etc/sudoers` and add this line: "gardenerbear    ALL=(ALL:ALL) ALL" under the line "root    ALL=(ALL:ALL) ALL" - Ctrl+X to exit, yes to save
+* logout from ssh `exit` and then login again using `gardenerbear@192.168.1.10`
 
 ### Configure Go
 
-* install golang: `sudo apt-get install golang`
-* add `export GOARM=5` to `.bashrc` or `.zshrc` and `source` it (to make `go build` use ARMv5)
-
-### Direct ethernet connect with internet
-
-* System preferences > sharing, set it on with, "Share your connection from Wifi" > "To computers using ethernet"
-* Connect the Pi and the mac using their ethernet ports and then turn on the Pi
-* In System preferences > network, the ethernet connection should be green with some random address assigned. Wait a few seconds until the Pi finished its boot process
-* Use `arp -a` to check arp table entries and get the Pi IP. You should see something similar to :
-
-````bash
-➜  ~  arp -a
-? (192.168.2.1) at XX:XX:XX:XX:62:a5 on en1 ifscope [ethernet]         #ether interface
-? (192.168.2.255) at ff:ff:ff:ff:ff:ff on en1 ifscope [ethernet]       #ether interface broadcast
-? (192.168.3.2) at XX:XX:XX:XX:7b:63 on bridge100 ifscope [bridge]     #bridge (internet sharing) with Pi assigned IP addr
-? (192.168.3.255) at ff:ff:ff:ff:ff:ff on bridge100 ifscope [bridge]   #bridge broadcast
-````
-
-* Go ahead and ssh to *192.168.3.2*  which is the IP that get assigned to the raspberry pi
-
+* install golang 1.8.1 (or check the latest version at [Go Language] (https://golang.org/dl/)): `wget https://storage.googleapis.com/golang/go1.8.linux-armv6l.tar.gz` then `sudo tar -C /usr/local -xzf go1.8.1.linux-armv6l.tar.gz`
+* add to PATH: `sudo nano .profile`, then add `PATH="$PATH:/usr/local/go/bin"` under `PATH="$HOME/bin:$PATH"` - Ctrl+X to exit, yes to save
+* reboot
+* A simpler option is to use apt-get: `sudo apt-get --yes --force-yes install golang` (this will take a while)
+* this installs Go 1.3.3: check with `go version`
 
 ## Project files
 ### auth.py

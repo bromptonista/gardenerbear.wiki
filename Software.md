@@ -40,6 +40,34 @@
 * A simpler option is to use apt-get: `sudo apt-get --yes --force-yes install golang` (this will take a while)
 * this installs Go 1.3.3: check with `go version`
 
+### Install PiPass (I'm using my Gardener Bear as a Nintendo 3DS HomePass as well)
+
+* download installer script: `wget https://www.dropbox.com/sh/pe2v63t476pmg9n/AAA02w118faNNkmI0xMMUDR9a/install_pipass.sh`
+* change permissions: `sudo chmod 755 install_pipass.sh`
+* Run installer (this will take a while): `./install_pipass.sh`
+* Note PiPass will install some important packages for your Pi Minibian: namely Python, wireless drivers and the web server
+* The RPi will reboot. Use your browser on your computer to access http://192.168.1.10 - you should get the default Apache2 webpage.
+* Now you can connect your wireless adapter to the RPi!
+* Connect with SSH again. Run `sudo rm -rf /var/www/html/index.html`, `sudo mv /var/www/assets /var/www/html`, sudo mv /var/www/*.html /var/www/html. Access http://192.168.1.10 again.
+#### Configure PiPass
+* Go to your Nintendo 3DS and open up your connection settings to find out your 3DS' MAC address. Once you have your MAC address, you can add it to the authenticated list by doing the following:
+** Click "PiPass".
+** Click "Settings".
+** Enter your 3DS' MAC address on a separate line and in the format of XX:XX:XX:XX:XX:XX.
+** Edit the default folder for PiPass to /var/www/html/
+** Click "Save"
+** Click "PiPass".
+** Click "Start".
+** Click "Start PiPass".
+
+### Setup remot3.it
+
+Use www.remot3.it to make secure, private connections to your Pi across the Internet and automate repetitive bulk operations using a "one-to-many" command line interface to 10s, 100s, or 1000s of Pi in the field.
+* Download and install the weavedconnectd deb package that includes support for remot3.it: `sudo apt-get --yes --force-yes install weavedconnectd`
+* Register for a (free) remot3.it account while the above is working
+* Run weavedinstaller: sudo weavedinstaller
+* Now you can remotely access your RPi
+
 ## Project files
 ### auth.py
 ### gardenerbear_full.py

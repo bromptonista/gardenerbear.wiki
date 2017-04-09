@@ -1,0 +1,3 @@
+Welcome to the gardenerbear wiki!
+This will take you a step by step installation of both hardware and software for your personal plant watering bear.
+The installation will document my Raspberry Pi Model B setup from scratch - your mileage may vary.

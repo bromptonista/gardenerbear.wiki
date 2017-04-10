@@ -88,15 +88,4 @@ Use [www.remot3.it] (http://forum.weaved.com/t/upgrade-your-pi-to-remot3-it-from
 
 * This must have taken a while! 
 * update apt sources again, upgrade, autoremove, autoclean: `sudo apt-get update && sudo apt-get -y upgrade && sudo apt-get autoremove && sudo apt-get autoclean`
-
-
-## Project files
-### auth.py
-### gardenerbear_full.py
-### gardenerbear_moisturesensor.py
-### gardenerbear_startwater.py
-### gardenerbear_stopwater.py
-### gardenerbear_twitter.py
-### gardenerbear.sh
-
-# Arduino Setup
+* I felt quite ambitious so I did a `sudo apt-get dist-upgrade` as well :)

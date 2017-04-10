@@ -19,7 +19,9 @@
 ### Configure the RPi
 
 * Change the default password: `passwd` - put a root password of your choice and REMEMBER it
+* Change the SSH server keys because the ones that come with the image file make it easy to impersonate your system (since everybody has access to those keys): `rm /etc/ssh/ssh_host_*` then `dpkg-reconfigure openssh-server`
 * update apt sources: `apt-get update`
+* upgrade packages: `apt-get upgrade`
 * install raspbian config tool: `apt-get --yes --force-yes install raspi-config` (this will take a while)
 * `raspi-config` (configure everything: 1. Password (if you didn't before), 2. Hostname (something you can remember, better than minibian), 3. Boot options (you can leave as-is), 4. Localisation (select locale [otherwise you'll get some errors later], timezone [should get it automatically], select wifi country), 5. Interfacing options: P1 - enable camera, P3 - enable VNC, P5 - enable I2C*, P8 - enable remote GPIO* [*unless you are simply using the Arduino for all sensor and watering functions], 6. Overclock (I go for medium), 7. Advanced options: A1. Expand filesystem, A3. memory split (we won't use the GPU so choose 16MB for it))
 * Finish - Reboot now
@@ -75,6 +77,17 @@ Use [www.remot3.it] (http://forum.weaved.com/t/upgrade-your-pi-to-remot3-it-from
 * Reboot. Check with `node -v` (should be v6.10.2) and `npm --version` (should be 3.10.10) 
 * Or simply install 4.2.1: `wget http://node-arm.herokuapp.com/node_latest_armhf.deb`
 * Then install: `sudo dpkg -i node_latest_armhf.deb`
+
+### Configure MongoDB
+
+* MongoDB is a popular NOSQL database that is often used with Node.js - we will use this instead of AWS DynamoDB
+* Install with: `sudo apt-get install mongodb-server`
+* Start the service with: `sudo service mongod start`, then add the same line to the .bashrc file
+
+### Wrap things up
+
+* This must have taken a while! 
+* update apt sources again, upgrade, autoremove, autoclean: `sudo apt-get update && sudo apt-get -y upgrade && sudo apt-get autoremove && sudo apt-get autoclean`
 
 
 ## Project files

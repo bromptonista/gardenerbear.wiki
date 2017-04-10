@@ -71,9 +71,11 @@ Use [www.remot3.it] (http://forum.weaved.com/t/upgrade-your-pi-to-remot3-it-from
 
 ### Configure Node.js
 
-* You could get the 6.x package for ARMv6 (original Pi): `https://nodejs.org/dist/v6.10.2/node-v6.10.2-linux-armv6l.tar.xz` (for ARMv7 (Pi2), ARMv8 (Pi3) there are different packages), then install dependencies to decompress: `sudo apt-get install xz-utils` and finally install: `tar -xvf node-v6.10.2-linux-armv6l.tar.xz`, `sudo mv node-v6.10.2-linux-armv6l /opt/node`, `sudo mkdir /opt/bin `, `sudo ln -s /opt/node/bin/* /opt/bin/` and add to path: `sudo nano ~/.bashrc` and add /opt/bin
+* You could get the 6.x package for ARMv6 (original Pi): `https://nodejs.org/dist/v6.10.2/node-v6.10.2-linux-armv6l.tar.xz` (for ARMv7 (Pi2), ARMv8 (Pi3) there are different packages), then install dependencies to decompress: `sudo apt-get install xz-utils` and finally install: `tar -xvf node-v6.10.2-linux-armv6l.tar.xz`, `sudo mv node-v6.10.2-linux-armv6l /opt/node`, `sudo mkdir /opt/bin `, `sudo ln -s /opt/node/bin/* /opt/bin/` and add to path: `sudo nano ~/.bashrc` and add /opt/bin.
+* Reboot. Check with `node -v` (should be v6.10.2) and `npm --version` (should be 3.10.10) 
 * Or simply install 4.2.1: `wget http://node-arm.herokuapp.com/node_latest_armhf.deb`
 * Then install: `sudo dpkg -i node_latest_armhf.deb`
+
 
 ## Project files
 ### auth.py
